@@ -33,7 +33,7 @@ class BoxViewportTest {
 				UiDimensionProvider dimensions = new UiDimensionProvider(layout, scale);
 				Dimension box = dimensions.dimension(Component.BOX);
 				BoxViewport viewport = new BoxViewport();
-				viewport.configure(layout, scale, 2);
+				viewport.configure(dimensions.unscaledDimension(Component.SIDEBAR).width, scale, 2);
 				viewport.setViewportBounds(new Rectangle(10, 20, box.width, box.height));
 
 				for (int slot = 0; slot < 9; slot++) {
@@ -66,7 +66,7 @@ class BoxViewportTest {
 	@Test
 	void excludesTitleFromReserveGrid() {
 		BoxViewport viewport = viewport(ClientLayout.LANDSCAPE);
-		viewport.configure(ClientLayout.LANDSCAPE, 1.0, 10);
+		viewport.configure(145, 1.0, 10);
 
 		assertNull(viewport.screenToReserve(new Point(0, 9)));
 		assertEquals(new FieldCoordinate(FieldCoordinate.RSV_HOME_X, 0),
@@ -121,8 +121,8 @@ class BoxViewportTest {
 	@Test
 	void usesCurrentTitleHeightAfterScalingDown() {
 		BoxViewport viewport = viewport(ClientLayout.LANDSCAPE);
-		viewport.configure(ClientLayout.LANDSCAPE, 1.0, 20);
-		viewport.configure(ClientLayout.LANDSCAPE, 0.5, 10);
+		viewport.configure(145, 1.0, 20);
+		viewport.configure(145, 0.5, 10);
 
 		assertNull(viewport.screenToReserve(new Point(0, 9)));
 		assertEquals(new FieldCoordinate(FieldCoordinate.RSV_HOME_X, 3),
@@ -132,7 +132,7 @@ class BoxViewportTest {
 	@Test
 	void preservesFractionalSlotGeometry() {
 		BoxViewport viewport = viewport(ClientLayout.PORTRAIT);
-		viewport.configure(ClientLayout.PORTRAIT, 0.9, 10);
+		viewport.configure(165, 0.9, 10);
 
 		assertEquals(49.5, viewport.localSquare(1, 0).getX());
 		assertEquals(59.5, viewport.localSquare(3, 0).getY());
@@ -142,7 +142,7 @@ class BoxViewportTest {
 	@Test
 	void calculatesSectionHeightIncludingEmptyAndPartialRows() {
 		BoxViewport viewport = viewport(ClientLayout.LANDSCAPE);
-		viewport.configure(ClientLayout.LANDSCAPE, 1.0, 10);
+		viewport.configure(145, 1.0, 10);
 
 		assertEquals(10.0, viewport.sectionHeight(0));
 		assertEquals(58.0, viewport.sectionHeight(1));
@@ -152,7 +152,7 @@ class BoxViewportTest {
 
 	private BoxViewport viewport(ClientLayout layout) {
 		BoxViewport viewport = new BoxViewport();
-		viewport.configure(layout, 1.0, 0);
+		viewport.configure(Component.SIDEBAR.dimension(layout).width, 1.0, 0);
 		viewport.setViewportBounds(new Rectangle(Component.BOX.dimension(layout)));
 		return viewport;
 	}

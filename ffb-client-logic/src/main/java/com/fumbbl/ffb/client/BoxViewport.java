@@ -17,9 +17,13 @@ public class BoxViewport {
 	private double squareSize;
 	private int titleHeight;
 
-	public void configure(ClientLayout layout, double scale, int titleHeight) {
-		this.squareSize = Component.BOX_SQUARE.dimension(layout).width * scale;
+	public void configure(int sidebarWidth, double scale, int titleHeight) {
+		this.squareSize = (sidebarWidth / BoxComponent.COLUMNS) * scale;
 		this.titleHeight = titleHeight;
+	}
+
+	public double getSquareSize() {
+		return squareSize;
 	}
 
 	public void setViewportBounds(Rectangle bounds) {

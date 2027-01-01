@@ -44,7 +44,7 @@ class UtilClientPlayerDragTest {
 		pitch.configure(orientation, 1.0, field.getBounds());
 
 		BoxViewport reserves = new BoxViewport();
-		reserves.configure(orientation, 0.75, TITLE_HEIGHT);
+		reserves.configure(145, 0.75, TITLE_HEIGHT);
 		reserves.setViewportBounds(box.getBounds());
 
 		UserInterface window = mock(UserInterface.class);

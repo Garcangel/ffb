@@ -81,7 +81,8 @@ public class BoxComponent extends JPanel implements MouseListener, MouseMotionLi
 		boxFont = fontCache.font(Font.BOLD, 12, uiDimensionProvider);
 		int titleHeight = getFontMetrics(boxFont).getHeight() + 2 * TITLE_PADDING;
 
-		boxViewport.configure(uiDimensionProvider.getLayout(), uiDimensionProvider.effectiveScale(), titleHeight);
+		int sidebarWidth = uiDimensionProvider.unscaledDimension(Component.SIDEBAR).width;
+		boxViewport.configure(sidebarWidth, uiDimensionProvider.effectiveScale(), titleHeight);
 	}
 
 	public void initGraphics() {
@@ -238,8 +239,9 @@ public class BoxComponent extends JPanel implements MouseListener, MouseMotionLi
 			if (pMouseEvent.isShiftDown()) {
 				BoxSlot boxSlot = findSlot(pMouseEvent.getPoint());
 				if (boxSlot != null) {
-					Dimension dimension =  uiDimensionProvider.dimension(Component.BOX_SQUARE);
-					markerService.showMarkerPopup(getSideBar().getClient(), getSideBar(), boxSlot.getPlayer(), pMouseEvent.getX() + dimension.width / 2, pMouseEvent.getY() + dimension.height / 2);
+					int offset = (int) boxViewport.getSquareSize() / 2;
+					markerService.showMarkerPopup(getSideBar().getClient(), getSideBar(), boxSlot.getPlayer(),
+							pMouseEvent.getX() + offset, pMouseEvent.getY() + offset);
 				}
 			} else {
 				if (getSideBar().isHomeSide() && (BoxType.RESERVES == fOpenBox)) {
