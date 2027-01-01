@@ -11,7 +11,10 @@ final class LandscapeLayout extends ClientLayoutManager {
 	private final PitchDivider pitchDivider;
 
 	LandscapeLayout(UserInterface userInterface, LayoutSettings settings) {
-		super(userInterface, settings);
+		super(userInterface, settings,
+				settings.getLayout() == ClientLayout.WIDE ? 1774 : 1072,
+				settings.getLayout() == ClientLayout.WIDE ? 1028 : 712,
+				PitchAxis.WIDTH);
 
 		// this will go once we work on wide layout.
 		if (layout == ClientLayout.WIDE) {

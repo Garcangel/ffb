@@ -94,8 +94,10 @@ final class PitchDivider extends JPanel {
 			return;
 		}
 
-		double maximumFactor = Math.min(maxPitchFactor, maximumPitchWidth / (layout.pitch.width * layout.viewportScale));
-		double requestedFactor = requestedHeight / (layout.pitch.height * layout.viewportScale);
+		double maximumFactor = Math.min(maxPitchFactor,
+				maximumPitchWidth / (layout.referencePitchWidth() * layout.viewportScale));
+
+		double requestedFactor = requestedHeight / (layout.referencePitchHeight() * layout.viewportScale);
 
 		pitchFactor = Math.min(Math.max(requestedFactor, minPitchFactor), maximumFactor);
 

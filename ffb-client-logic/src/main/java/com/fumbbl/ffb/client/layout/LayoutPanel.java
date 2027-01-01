@@ -5,22 +5,21 @@ import com.fumbbl.ffb.client.Component;
 
 import javax.swing.JPanel;
 import java.awt.Dimension;
-import java.util.function.Function;
 
 public class LayoutPanel extends JPanel {
 
-	private final Function<ClientLayout, Dimension> referenceSize;
+	private final Component component;
 
-	protected LayoutPanel(Component component) {
-		this(component::dimension);
+	LayoutPanel() {
+		this(null);
 	}
 
-	LayoutPanel(Function<ClientLayout, Dimension> referenceSize) {
-		this.referenceSize = referenceSize;
+	protected LayoutPanel(Component component) {
+		this.component = component;
 	}
 
 	public Dimension referenceSize(ClientLayout layout) {
-		return new Dimension(referenceSize.apply(layout));
+		return new Dimension(component.dimension(layout));
 	}
 
 }

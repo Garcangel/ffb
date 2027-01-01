@@ -6,7 +6,7 @@ import com.fumbbl.ffb.client.UserInterface;
 final class SquareLayout extends ClientLayoutManager {
 
 	SquareLayout(UserInterface userInterface, LayoutSettings settings) {
-		super(userInterface, settings);
+		super(userInterface, settings, 1042, 782, PitchAxis.HEIGHT);
 
 		setContent(
 				row(

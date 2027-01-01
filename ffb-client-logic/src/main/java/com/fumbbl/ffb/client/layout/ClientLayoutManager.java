@@ -16,6 +16,10 @@ import static com.fumbbl.ffb.client.Component.*;
 
 public abstract class ClientLayoutManager {
 
+	protected enum PitchAxis {
+		WIDTH, HEIGHT
+	}
+
 	// Dependencies
 	final UserInterface userInterface;
 	private final JDesktopPane desktop;
@@ -38,20 +42,25 @@ public abstract class ClientLayoutManager {
 	protected final LayoutPanel chat;
 
 	// Reference dimensions
-	final Dimension pitch;
+	private final Dimension pitch;
 	private final Dimension scoreBoard;
 	final int sidebarWidth;
-	private Dimension referenceSize;
+	private final Dimension referenceCanvas;
+	private final PitchAxis pitchAxis;
+	private double referencePitchScale;
 
 	// Runtime state
 	private Dimension appliedSize;
 	double viewportScale;
 	private double guiScale;
 
-	protected ClientLayoutManager(UserInterface userInterface, LayoutSettings settings) {
+	protected ClientLayoutManager(UserInterface userInterface, LayoutSettings settings, int width, int height,
+			PitchAxis pitchAxis) {
 		this.userInterface = userInterface;
 		this.desktop = userInterface.getDesktop();
 		this.settings = settings;
+		referenceCanvas = new Dimension(width, height);
+		this.pitchAxis = pitchAxis;
 
 		root = new LayoutRoot(userInterface.getIconCache(), userInterface.getStyleProvider());
 
@@ -68,7 +77,7 @@ public abstract class ClientLayoutManager {
 		pitch = FIELD.dimension(layout);
 		scoreBoard = SCORE_BOARD.dimension(layout);
 		sidebarWidth = SIDEBAR.dimension(layout).width;
-		composition = new LayoutComposition(field);
+		composition = new LayoutComposition(field, layout, pitchAxis);
 	}
 
 	public static ClientLayoutManager create(UserInterface userInterface,
@@ -106,7 +115,13 @@ public abstract class ClientLayoutManager {
 
 	protected void setContent(LayoutPanel content) {
 		this.content = content;
-		referenceSize = content.referenceSize(layout);
+
+		int occupied = composition.occupiedSpace();
+
+		referencePitchScale = pitchAxis == PitchAxis.WIDTH
+				? (double) (referenceCanvas.width - occupied) / pitch.width
+				: (double) (referenceCanvas.height - occupied) / pitch.height;
+
 		root.add(content, JLayeredPane.DEFAULT_LAYER);
 	}
 
@@ -265,16 +280,17 @@ public abstract class ClientLayoutManager {
 
 	private double referenceWidth() {
 		if (preserveWidth()) {
-			return referenceSize.width;
+			return referenceCanvas.width;
 		}
 
-		int guiWidth = referenceSize.width - pitch.width;
+		double pitchWidth = referencePitchWidth();
+		double guiWidth = referenceCanvas.width - pitchWidth;
 
-		return guiWidth * guiScale + pitch.width * pitchFactor();
+		return guiWidth * guiScale + pitchWidth * pitchFactor();
 	}
 
 	private int referenceHeight() {
-		return referenceSize.height;
+		return referenceCanvas.height;
 	}
 
 	private int contentWidth() {
@@ -283,6 +299,14 @@ public abstract class ClientLayoutManager {
 
 	private int contentHeight() {
 		return (int) Math.round(referenceHeight() * viewportScale);
+	}
+
+	double referencePitchWidth() {
+		return pitch.width * referencePitchScale;
+	}
+
+	double referencePitchHeight() {
+		return pitch.height * referencePitchScale;
 	}
 
 	// Scaling
@@ -305,14 +329,15 @@ public abstract class ClientLayoutManager {
 			return 1.0;
 		}
 
-		int guiHeight = referenceHeight() - pitch.height;
+		double pitchHeight = referencePitchHeight();
+		double guiHeight = referenceHeight() - pitchHeight;
 		double availableHeight = referenceHeight() - guiHeight * guiScale;
 
-		return availableHeight / pitch.height;
+		return availableHeight / pitchHeight;
 	}
 
 	double pitchScale() {
-		return pitchFactor() * viewportScale;
+		return referencePitchScale * pitchFactor() * viewportScale;
 	}
 
 }

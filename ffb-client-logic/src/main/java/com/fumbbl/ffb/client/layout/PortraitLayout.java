@@ -6,7 +6,7 @@ import com.fumbbl.ffb.client.UserInterface;
 final class PortraitLayout extends ClientLayoutManager {
 
 	PortraitLayout(UserInterface userInterface, LayoutSettings settings) {
-		super(userInterface, settings);
+		super(userInterface, settings, 782, 967, PitchAxis.WIDTH);
 
 		setContent(
 				column(
