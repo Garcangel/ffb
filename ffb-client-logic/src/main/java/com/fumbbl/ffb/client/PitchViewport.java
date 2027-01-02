@@ -46,8 +46,16 @@ public class PitchViewport {
 	}
 
 	public void configure(ClientLayout layout, double scale, Rectangle bounds) {
+		configureScale(layout, scale);
+		setViewportBounds(bounds);
+	}
+
+	public void configureScale(ClientLayout layout, double scale) {
 		this.layout = layout;
 		this.runtimePitchScale = scale;
+	}
+
+	public void setViewportBounds(Rectangle bounds) {
 		this.viewportBounds = new Rectangle(bounds);
 	}
 

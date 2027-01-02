@@ -234,4 +234,9 @@ public class SideBarComponent extends LayoutPanel implements MouseMotionListener
 		g2d.dispose();
 	}
 
+	@Override
+	public Dimension getPreferredSize() {
+		int width = referenceSize(uiDimensionProvider.getLayout()).width;
+		return new Dimension((int) (width * uiDimensionProvider.effectiveScale()), 0);
+	}
 }

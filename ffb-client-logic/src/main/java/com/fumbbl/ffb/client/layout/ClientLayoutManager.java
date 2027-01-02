@@ -43,8 +43,6 @@ public abstract class ClientLayoutManager {
 
 	// Reference dimensions
 	private final Dimension pitch;
-	private final Dimension scoreBoard;
-	final int sidebarWidth;
 	private final Dimension referenceCanvas;
 	private final PitchAxis pitchAxis;
 	private double referencePitchScale;
@@ -75,8 +73,6 @@ public abstract class ClientLayoutManager {
 		guiScale = settings.getGuiScale();
 
 		pitch = FIELD.dimension(layout);
-		scoreBoard = SCORE_BOARD.dimension(layout);
-		sidebarWidth = SIDEBAR.dimension(layout).width;
 		composition = new LayoutComposition(field, layout, pitchAxis);
 	}
 
@@ -203,7 +199,7 @@ public abstract class ClientLayoutManager {
 
 	// Layout application
 	private void applyLayout() {
-		sizeComponents();
+		userInterface.configureLayoutScales(runtimeGuiScale(), pitchScale());
 
 		int width = preserveWidth() ? contentWidth() : content.getPreferredSize().width;
 
@@ -211,7 +207,7 @@ public abstract class ClientLayoutManager {
 	}
 
 	void resizeWidth() {
-		sizeComponents();
+		userInterface.configureLayoutScales(runtimeGuiScale(), pitchScale());
 
 		int width = content.getPreferredSize().width;
 
@@ -235,7 +231,7 @@ public abstract class ClientLayoutManager {
 
 		appliedSize = desktop.getSize();
 
-		userInterface.refreshLayout(runtimeGuiScale(), pitchScale());
+		userInterface.refreshLayout();
 	}
 
 	private Area backgroundArea() {
@@ -246,30 +242,6 @@ public abstract class ClientLayoutManager {
 		}
 
 		return area;
-	}
-
-	private void sizeComponents() {
-		double gui = runtimeGuiScale();
-		double scale = pitchScale();
-
-		int sidebar = (int) (sidebarWidth * gui);
-		int scoreHeight = (int) (scoreBoard.height * gui);
-		int pitchWidth = (int) Math.round(pitch.width * scale);
-		int pitchHeight = (int) Math.round(pitch.height * scale);
-
-		setPreferredSize(homeSidebar, sidebar, 0);
-		setPreferredSize(awaySidebar, sidebar, 0);
-		setPreferredSize(field, pitchWidth, pitchHeight);
-		setPreferredSize(score, 0, scoreHeight);
-	}
-
-	private void setPreferredSize(JComponent component, int width, int height) {
-		component.setPreferredSize(new Dimension(width, height));
-
-		// Changing the preferred size alone does not invalidate the layout hierarchy.
-		// Explicitly invalidate so root.validate() applies the new dimensions
-		// before we rebuild the component's graphics buffers.
-		component.invalidate();
 	}
 
 	// Dimensions
@@ -307,6 +279,10 @@ public abstract class ClientLayoutManager {
 
 	double referencePitchHeight() {
 		return pitch.height * referencePitchScale;
+	}
+
+	double occupiedSpace() {
+		return composition.occupiedSpace() * runtimeGuiScale();
 	}
 
 	// Scaling

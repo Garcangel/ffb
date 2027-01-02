@@ -166,7 +166,7 @@ public class UserInterface extends JFrame implements WindowListener, IDialogClos
 		activeLayout.windowResized();
 	}
 
-	public void refreshLayout(double guiScale, double pitchScale) {
+	public void configureLayoutScales(double guiScale, double pitchScale) {
 		ClientLayout layout = activeLayout.getLayout();
 
 		ClientLayout previousLayout = uiDimensionProvider.getLayout();
@@ -174,13 +174,7 @@ public class UserInterface extends JFrame implements WindowListener, IDialogClos
 		double previousPitchScale = pitchDimensionProvider.effectiveScale();
 
 		uiDimensionProvider.configure(layout, guiScale);
-
-		Rectangle fieldBounds = SwingUtilities.convertRectangle(
-				fFieldComponent.getParent(),
-				fFieldComponent.getBounds(),
-				fDesktop);
-
-		pitchViewport.configure(layout, pitchScale, fieldBounds);
+		pitchViewport.configureScale(layout, pitchScale);
 
 		if (previousLayout != layout
 				|| previousGuiScale != uiDimensionProvider.effectiveScale()
@@ -190,6 +184,19 @@ public class UserInterface extends JFrame implements WindowListener, IDialogClos
 		}
 
 		UIManager.put("ToolTip.font", fontCache.font(Font.PLAIN, 14, uiDimensionProvider));
+		fSideBarHome.invalidate();
+		fSideBarAway.invalidate();
+		fFieldComponent.invalidate();
+		fScoreBar.invalidate();
+	}
+
+	public void refreshLayout() {
+		Rectangle fieldBounds = SwingUtilities.convertRectangle(
+				fFieldComponent.getParent(),
+				fFieldComponent.getBounds(),
+				fDesktop);
+
+		pitchViewport.setViewportBounds(fieldBounds);
 
 		fSideBarHome.layoutChanged();
 		fSideBarAway.layoutChanged();

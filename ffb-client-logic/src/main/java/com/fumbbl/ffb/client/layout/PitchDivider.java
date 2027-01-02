@@ -88,7 +88,7 @@ final class PitchDivider extends JPanel {
 		}
 
 		int maximumWidth = layout.userInterface.getWindowSizing().maximumContentWidth();
-		double maximumPitchWidth = maximumWidth - 2 * layout.sidebarWidth * layout.runtimeGuiScale();
+		double maximumPitchWidth = maximumWidth - layout.occupiedSpace();
 
 		if (maximumPitchWidth <= 0) {
 			return;

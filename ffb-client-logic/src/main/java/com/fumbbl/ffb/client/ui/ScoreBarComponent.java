@@ -21,6 +21,7 @@ import com.fumbbl.ffb.util.StringTool;
 
 import javax.swing.ToolTipManager;
 
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
@@ -454,5 +455,11 @@ public class ScoreBarComponent extends LayoutPanel implements MouseMotionListene
 
 	public void mouseDragged(MouseEvent pMouseEvent) {
 		getClient().getUserInterface().getMouseEntropySource().reportMousePosition(pMouseEvent);
+	}
+
+	@Override
+	public Dimension getPreferredSize() {
+		int height = referenceSize(dimensionProvider.getLayout()).height;
+		return new Dimension(0, (int) (height * dimensionProvider.effectiveScale()));
 	}
 }

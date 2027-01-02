@@ -565,4 +565,14 @@ public class FieldComponent extends LayoutPanel implements IModelChangeObserver,
 		return fImage;
 	}
 
+	@Override
+	public Dimension getPreferredSize() {
+		Dimension pitch = referenceSize(pitchViewport.getLayout());
+		double scale = pitchViewport.runtimePitchScale();
+
+		return new Dimension(
+				(int) Math.round(pitch.width * scale),
+				(int) Math.round(pitch.height * scale));
+	}
+
 }
