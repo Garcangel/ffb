@@ -9,6 +9,8 @@ import java.awt.Dimension;
 public class LayoutPanel extends JPanel {
 
 	private final Component component;
+	private Integer widthOverride;
+	private Integer heightOverride;
 
 	LayoutPanel() {
 		this(null);
@@ -19,7 +21,30 @@ public class LayoutPanel extends JPanel {
 	}
 
 	public Dimension referenceSize(ClientLayout layout) {
-		return new Dimension(component.dimension(layout));
+		Dimension size = new Dimension(component.dimension(layout));
+
+		if (widthOverride != null) {
+			size.width = widthOverride;
+		}
+
+		if (heightOverride != null) {
+			size.height = heightOverride;
+		}
+
+		return size;
+	}
+
+	void overrideWidth(int width) {
+		widthOverride = width;
+	}
+
+	void overrideHeight(int height) {
+		heightOverride = height;
+	}
+
+	void clearOverrides() {
+		widthOverride = null;
+		heightOverride = null;
 	}
 
 }

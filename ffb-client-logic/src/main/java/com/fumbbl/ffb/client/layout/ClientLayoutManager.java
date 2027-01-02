@@ -69,6 +69,11 @@ public abstract class ClientLayoutManager {
 		log = userInterface.getLog();
 		chat = userInterface.getChat();
 
+		for (LayoutPanel panel : new LayoutPanel[] {
+				homeSidebar, awaySidebar, field, score, log, chat }) {
+			panel.clearOverrides();
+		}
+
 		layout = settings.getLayout();
 		guiScale = settings.getGuiScale();
 
@@ -107,6 +112,14 @@ public abstract class ClientLayoutManager {
 
 	protected LayoutPanel expand(LayoutPanel component) {
 		return composition.expand(component);
+	}
+
+	protected void overrideWidth(LayoutPanel panel, int width) {
+		panel.overrideWidth(width);
+	}
+
+	protected void overrideHeight(LayoutPanel panel, int height) {
+		panel.overrideHeight(height);
 	}
 
 	protected void setContent(LayoutPanel content) {
